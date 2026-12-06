@@ -1,5 +1,16 @@
 task = []
 
+def confirm_task():
+    if not task:
+        print('Your list task is empty!\n')
+    
+    
+def display_tasks():
+    for index, t in enumerate(task, start=1):
+        status = '✔' if t['Done'] else ' '
+        print(f'{index}- {t['Title']} {status}\n')
+    
+    
 def add_task():
     new_task = input('Ad your task' if len(task) > 0 else 'Add your first task: ').strip().title()
     if not new_task:
@@ -12,12 +23,18 @@ def add_task():
         
 
 def view_task_list ():
-    if not task:
-        print('Your list task is empty!')
+    confirm_task()
     
-    else:
-        for index, t in enumerate(task, start=1):
-            status = '✔' if t['Done'] == True else '.'
-            print(f"{index}- {t['Title']}{status}")
+    if task:
+        display_tasks()
+        input(f'Press Enter to return to menu...')    
+            
+
+def toggle_task():
+    confirm_task()
+    if task:
+        display_tasks()
+        complete = int(input('Task completed number: ')) 
+        task[complete-1]['Done'] = not task[complete-1]['Done']
+        print('Task status updated!\n')
         
-        input(f'\nPress Enter to return to menu...')
