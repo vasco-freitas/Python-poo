@@ -1,5 +1,18 @@
 task = []
 
+def get_valid_index(msg):
+    try:
+        valid = int(input(msg)) -1
+        if 0 <= valid < len(task):
+            return valid
+        else: 
+            print(f'The task {valid+1} does not exist!\n')
+            return None
+    except ValueError:
+        print('Please, enter a valid number!\n')
+        return None
+     
+
 def is_empty():
     if not task:
         print('Your list task is empty!\n')
@@ -35,29 +48,21 @@ def toggle_task():
         return 
     
     display_tasks()
-    complete = int(input('Task completed number: ')) -1
-    task[complete]['Done'] = not task[complete]['Done']
-    print('Task status updated!\n')
+    complete = get_valid_index('Task completed number: ')
+    
+    if complete is not None:
+        task[complete]['Done'] = not task[complete]['Done']
+        print('Task status updated!\n')
 
 
 def remove_task():
     if is_empty():
         return
-    
-    try:
-        display_tasks()
-        remove = int(input('Which task do you want to removed? '))-1
-        
-        if 0 <= remove < len(task):
-            print(f'Task {task[remove]['Title']} was removed!')
-            task.pop(remove-1)
-            
-        else:
-            print(f'The {remove+1} task does not exist!\n')
 
-    except ValueError:
-        print('Please, enter a valid number!')
-        
-        
-        
+    display_tasks()
+    remove = get_valid_index('Which task do you want to removed? ')
+    
+    if remove is not None:
+        removed_task = task.pop(remove)
+        print(f'Task {removed_task['Title']} was removed!\n')        
         
