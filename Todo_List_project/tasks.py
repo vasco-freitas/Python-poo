@@ -1,3 +1,6 @@
+from ui import show_menu
+
+
 task = []
 
 def get_valid_index(msg):
@@ -23,7 +26,7 @@ def is_empty():
 def display_tasks():
     for index, t in enumerate(task, start=1):
         status = '✔' if t['Done'] else ' '
-        print(f'{index}- {t['Title']} {status}')
+        show_menu([f'{index}- {t['Title']} {status}'], 'Daily Tasks')
     
     
 def add_task():
