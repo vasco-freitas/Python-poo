@@ -27,7 +27,7 @@ def main():
             break
         
         else:
-            print(f'Option {option} is invalid!\n')
+            print(f'Option {option} is invalid!')
 
 if __name__ == '__main__':
     main()

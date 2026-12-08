@@ -44,13 +44,19 @@ def remove_task():
     if is_empty():
         return
     
-    display_tasks()
-    remove = int(input('Which task do you want to removed? '))-1
-    
-#    if remove
- #   task.pop(remove-1)
-    
-    #print(f'Task {}')
+    try:
+        display_tasks()
+        remove = int(input('Which task do you want to removed? '))-1
+        
+        if 0 <= remove < len(task):
+            print(f'Task {task[remove]['Title']} was removed!')
+            task.pop(remove-1)
+            
+        else:
+            print(f'The {remove+1} task does not exist!\n')
+
+    except ValueError:
+        print('Please, enter a valid number!')
         
         
         
