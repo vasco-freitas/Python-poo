@@ -1,40 +1,57 @@
 task = []
 
-def confirm_task():
+def is_empty():
     if not task:
         print('Your list task is empty!\n')
+        return True
+    return False
     
     
 def display_tasks():
     for index, t in enumerate(task, start=1):
         status = '✔' if t['Done'] else ' '
-        print(f'{index}- {t['Title']} {status}\n')
+        print(f'{index}- {t['Title']} {status}')
     
     
 def add_task():
-    new_task = input('Ad your task' if len(task) > 0 else 'Add your first task: ').strip().title()
-    if not new_task:
-        print('Error: Task cannot be empty!\n')
-    else:
-        task_dict = {'Title':new_task,
-                     'Done':False}
-        task.append(task_dict)
-        print('Task added!\n')
-        
+    new_task = input('Add your task: ' if task else 'Add your first task: ').strip().title()
+    
+    task_dict = {'Title':new_task,
+                    'Done':False}
+    task.append(task_dict)
+    print('Task added!\n')
+    
 
 def view_task_list ():
-    confirm_task()
+    if is_empty():
+        return
     
-    if task:
-        display_tasks()
-        input(f'Press Enter to return to menu...')    
+    display_tasks()
+    input(f'Press Enter to return to menu...')    
             
 
 def toggle_task():
-    confirm_task()
-    if task:
-        display_tasks()
-        complete = int(input('Task completed number: ')) 
-        task[complete-1]['Done'] = not task[complete-1]['Done']
-        print('Task status updated!\n')
+    if is_empty():
+        return 
+    
+    display_tasks()
+    complete = int(input('Task completed number: ')) -1
+    task[complete]['Done'] = not task[complete]['Done']
+    print('Task status updated!\n')
+
+
+def remove_task():
+    if is_empty():
+        return
+    
+    display_tasks()
+    remove = int(input('Which task do you want to removed? '))-1
+    
+#    if remove
+ #   task.pop(remove-1)
+    
+    #print(f'Task {}')
+        
+        
+        
         

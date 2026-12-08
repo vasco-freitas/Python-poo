@@ -1,4 +1,4 @@
-from tasks import  add_task, view_task_list, toggle_task
+from tasks import  add_task, view_task_list, toggle_task, remove_task
 
 def main():
     while True:
@@ -19,12 +19,15 @@ def main():
         elif option == '3':
             toggle_task()
             
+        elif option == '4':
+            remove_task()
+                        
         elif option == '0':
             print('Bye! See you next time :)')
             break
         
         else:
-            print(f'Option {option} is invalid!')
+            print(f'Option {option} is invalid!\n')
 
 if __name__ == '__main__':
     main()
