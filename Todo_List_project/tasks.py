@@ -1,12 +1,12 @@
 from ui import show_menu
 
 
-task = []
+tasks = []
 
 def get_valid_index(msg):
     try:
         valid = int(input(msg)) -1
-        if 0 <= valid < len(task):
+        if 0 <= valid < len(tasks):
             return valid
         else: 
             print(f'The task {valid+1} does not exist!\n')
@@ -17,28 +17,34 @@ def get_valid_index(msg):
      
 
 def is_empty():
-    if not task:
+    if not tasks:
         print('Your list task is empty!\n')
         return True
     return False
     
     
 def display_tasks():
-    for index, t in enumerate(task, start=1):
-        status = '✔' if t['Done'] else ' '
-        show_menu([f'{index}- {t['Title']} {status}'], 'Daily Tasks')
+    formatted = [f'{index}- {t["Title"]} {"✔" if t["Done"] else " "}'
+        for index, t in enumerate(tasks, start=1)
+        ]
+    
+    show_menu(formatted, 'Daily Tasks')
     
     
 def add_task():
-    new_task = input('Add your task: ' if task else 'Add your first task: ').strip().title()
+    new_task = input('Add your task: ' if tasks else 'Add your first task: ').strip().title()
     
-    task_dict = {'Title':new_task,
+    if not new_task:
+        print('The task cannot be empty!')
+        
+    else:    
+        task_dict = {'Title':new_task,
                     'Done':False}
-    task.append(task_dict)
-    print('Task added!\n')
-    
+        tasks.append(task_dict)
+        print('Task added!\n')
+        
 
-def view_task_list ():
+def view_task_list():
     if is_empty():
         return
     
@@ -54,7 +60,7 @@ def toggle_task():
     complete = get_valid_index('Task completed number: ')
     
     if complete is not None:
-        task[complete]['Done'] = not task[complete]['Done']
+        tasks[complete]['Done'] = not tasks[complete]['Done']
         print('Task status updated!\n')
 
 
@@ -66,6 +72,6 @@ def remove_task():
     remove = get_valid_index('Which task do you want to removed? ')
     
     if remove is not None:
-        removed_task = task.pop(remove)
+        removed_task = tasks.pop(remove)
         print(f'Task {removed_task['Title']} was removed!\n')        
         
