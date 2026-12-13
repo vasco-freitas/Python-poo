@@ -1,7 +1,8 @@
 from ui import show_menu
-
+from storage import save_tasks
 
 tasks = []
+
 
 def get_valid_index(msg):
     try:
@@ -22,7 +23,6 @@ def is_empty():
         return True
     return False
     
-    
 def display_tasks():
     formatted = [f'{index}- {t["Title"]} {"✔" if t["Done"] else " "}'
         for index, t in enumerate(tasks, start=1)
@@ -36,12 +36,14 @@ def add_task():
     
     if not new_task:
         print('The task cannot be empty!')
-        
-    else:    
-        task_dict = {'Title':new_task,
-                    'Done':False}
-        tasks.append(task_dict)
-        print('Task added!\n')
+        return
+       
+    task_dict = {'Title':new_task,
+                'Done':False}
+    tasks.append(task_dict)
+    print('Task added!\n')
+    
+    save_tasks(tasks)    
         
 
 def view_task_list():
@@ -62,6 +64,8 @@ def toggle_task():
     if complete is not None:
         tasks[complete]['Done'] = not tasks[complete]['Done']
         print('Task status updated!\n')
+        
+        save_tasks(tasks)
 
 
 def remove_task():
@@ -75,3 +79,4 @@ def remove_task():
         removed_task = tasks.pop(remove)
         print(f'Task {removed_task['Title']} was removed!\n')        
         
+        save_tasks(tasks)
