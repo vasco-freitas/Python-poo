@@ -12,7 +12,7 @@ DATA_FILE = Path(__file__).parent / 'data' / 'tasks.json'
 
 
 def save_tasks(tasks:list) -> None:
-    """Guarda a lista de tarefas no ficheiro JSON."""
+    """Recebe e guarda uma lista no ficheiro JSON."""
     
     try:
         DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -24,3 +24,13 @@ def save_tasks(tasks:list) -> None:
         print(f'Error saving tasks: {error}')
         
 
+def load_tasks() -> list:
+    """Lê e retorn a lista do ficheiro 'tasks.json'!"""
+    
+    if not DATA_FILE.exists():
+        return []
+    
+    with open (DATA_FILE, "r", encoding='utf-8') as file:
+        view_tasks = load(file)
+        return view_tasks
+      

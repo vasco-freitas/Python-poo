@@ -1,10 +1,8 @@
-from ui import show_menu
+from ui import display_tasks
 from storage import save_tasks
 
-tasks = []
 
-
-def get_valid_index(msg):
+def get_valid_index(msg:str, tasks:list) -> int | None:
     try:
         valid = int(input(msg)) -1
         if 0 <= valid < len(tasks):
@@ -17,21 +15,14 @@ def get_valid_index(msg):
         return None
      
 
-def is_empty():
+def is_empty(tasks: list) -> bool:
     if not tasks:
         print('Your list task is empty!\n')
         return True
     return False
     
-def display_tasks():
-    formatted = [f'{index}- {t["Title"]} {"✔" if t["Done"] else " "}'
-        for index, t in enumerate(tasks, start=1)
-        ]
-    
-    show_menu(formatted, 'Daily Tasks')
-    
-    
-def add_task():
+
+def add_task(tasks: list) -> None:
     new_task = input('Add your task: ' if tasks else 'Add your first task: ').strip().title()
     
     if not new_task:
@@ -46,20 +37,20 @@ def add_task():
     save_tasks(tasks)    
         
 
-def view_task_list():
-    if is_empty():
+def view_task_list(tasks: list) -> None:
+    if is_empty(tasks):
         return
     
-    display_tasks()
-    input(f'Press Enter to return to menu...')    
+    display_tasks(tasks)
+    input(f'Press Enter to return to menu...\n')    
             
 
-def toggle_task():
-    if is_empty():
+def toggle_task(tasks: list) -> None:
+    if is_empty(tasks):
         return 
     
-    display_tasks()
-    complete = get_valid_index('Task completed number: ')
+    display_tasks(tasks)
+    complete = get_valid_index('Task completed number: ', tasks)
     
     if complete is not None:
         tasks[complete]['Done'] = not tasks[complete]['Done']
@@ -68,12 +59,12 @@ def toggle_task():
         save_tasks(tasks)
 
 
-def remove_task():
-    if is_empty():
+def remove_task(tasks: list) -> None:
+    if is_empty(tasks):
         return
 
-    display_tasks()
-    remove = get_valid_index('Which task do you want to removed? ')
+    display_tasks(tasks)
+    remove = get_valid_index('Which task do you want to removed? ', tasks)
     
     if remove is not None:
         removed_task = tasks.pop(remove)

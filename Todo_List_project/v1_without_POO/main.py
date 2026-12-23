@@ -1,8 +1,12 @@
 from tasks import add_task, view_task_list, toggle_task, remove_task
-from ui import show_menu
+from ui import show_menu, display_tasks
+from storage import load_tasks
 
 
 def main():
+    
+    tasks = load_tasks()
+    display_tasks(tasks)
     
     actions = {'1': ('Add new task', add_task),
         '2': ('View task list', view_task_list),
@@ -24,7 +28,7 @@ def main():
         
         if option in actions:
             _, action_function = actions[option]
-            action_function()
+            action_function(tasks)
         
         else:
             print(f'Option {option} is invalid!')
