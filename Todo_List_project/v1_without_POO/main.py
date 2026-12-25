@@ -6,7 +6,6 @@ from storage import load_tasks
 def main():
     
     tasks = load_tasks()
-    display_tasks(tasks)
     
     actions = {'1': ('Add new task', add_task),
         '2': ('View task list', view_task_list),

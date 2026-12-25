@@ -1,6 +1,5 @@
 from rich import print
 from rich.panel import Panel
-from storage import load_tasks
 
 
 def show_menu(menu:list[str], name:str)->None:

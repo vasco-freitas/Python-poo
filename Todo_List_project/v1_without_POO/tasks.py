@@ -23,7 +23,7 @@ def is_empty(tasks: list) -> bool:
     
 
 def add_task(tasks: list) -> None:
-    new_task = input('Add your task: ' if tasks else 'Add your first task: ').strip().title()
+    new_task = input('Add your task: ' if tasks else 'Add your first task: ').strip().capitalize()
     
     if not new_task:
         print('The task cannot be empty!')

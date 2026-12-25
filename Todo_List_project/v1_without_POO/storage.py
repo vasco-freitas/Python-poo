@@ -5,7 +5,7 @@ a: anexa ao final do arquivo
 r+: leitura e escrita
 """
 
-from json import dump, load
+from json import dump, load, JSONDecodeError
 from pathlib import Path
 
 DATA_FILE = Path(__file__).parent / 'data' / 'tasks.json'
@@ -30,7 +30,10 @@ def load_tasks() -> list:
     if not DATA_FILE.exists():
         return []
     
-    with open (DATA_FILE, "r", encoding='utf-8') as file:
-        view_tasks = load(file)
-        return view_tasks
-      
+    try:
+        with open (DATA_FILE, "r", encoding='utf-8') as file:
+            view_tasks = load(file)
+            return view_tasks
+    except (OSError, JSONDecodeError) as error: 
+        print(f'Error loading tasks: {error}')
+        return
