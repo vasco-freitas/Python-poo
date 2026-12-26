@@ -15,3 +15,4 @@ def display_tasks(tasks: list) -> list:
         ]
     
     show_menu(formatted, 'Daily Tasks')
+    

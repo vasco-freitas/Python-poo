@@ -3,6 +3,8 @@ from storage import save_tasks
 
 
 def get_valid_index(msg:str, tasks:list) -> int | None:
+    '''Pede um indice ao utilzador, com as possiveis mensagens de erro ou acerto!'''
+    
     try:
         valid = int(input(msg)) -1
         if 0 <= valid < len(tasks):
@@ -15,14 +17,14 @@ def get_valid_index(msg:str, tasks:list) -> int | None:
         return None
      
 
-def is_empty(tasks: list) -> bool:
+def is_empty(tasks: list[dict]) -> bool:
     if not tasks:
         print('Your list task is empty!\n')
         return True
     return False
     
 
-def add_task(tasks: list) -> None:
+def add_task(tasks: list[dict]) -> None:
     new_task = input('Add your task: ' if tasks else 'Add your first task: ').strip().capitalize()
     
     if not new_task:
@@ -37,7 +39,7 @@ def add_task(tasks: list) -> None:
     save_tasks(tasks)    
         
 
-def view_task_list(tasks: list) -> None:
+def view_task_list(tasks: list[dict]) -> None:
     if is_empty(tasks):
         return
     
@@ -45,7 +47,7 @@ def view_task_list(tasks: list) -> None:
     input(f'Press Enter to return to menu...\n')    
             
 
-def toggle_task(tasks: list) -> None:
+def toggle_task(tasks: list[dict]) -> None:
     if is_empty(tasks):
         return 
     
@@ -59,7 +61,7 @@ def toggle_task(tasks: list) -> None:
         save_tasks(tasks)
 
 
-def remove_task(tasks: list) -> None:
+def remove_task(tasks: list[dict]) -> None:
     if is_empty(tasks):
         return
 
